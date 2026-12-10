@@ -269,30 +269,60 @@ html.theme-curtain::view-transition-new(root) {
 }
 
 /* ---------- Motif de fond de la zone de contenu ----------
-   Motif répétable à fond transparent (assets/images/motif-fond-web.png,
-   version allégée en 1024 px de motif-fond.png), affiché en mosaïque de
-   tuiles de 512 px sur un calque placé sous le texte. Seule la zone de
-   contenu (.md-main) est concernée : ni la barre du haut, ni le pied de page.
-   Opacité très faible pour que le texte reste parfaitement lisible. */
+   Motif répétable à fond transparent, tiré de assets/images/motif-fond.png.
+   L'opacité est intégrée aux images (7 % pour motif-fond-clair.png, 4 % pour
+   motif-fond-sombre.png) : le motif est posé directement en fond de .md-main,
+   sans calque ni contexte d'empilement. Un calque avec isolation bloquait les
+   clics dans le menu du téléphone (le voile du menu passait par-dessus).
+   Seule la zone de contenu est concernée : ni la barre du haut, ni le pied
+   de page. */
 .md-main {
-  position: relative;
-  isolation: isolate; /* le calque du motif reste sous le contenu */
-}
-
-.md-main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("../assets/images/motif-fond-web.png");
+  background-image: url("../assets/images/motif-fond-clair.png");
   background-repeat: repeat;
   background-size: 512px 512px;
-  opacity: 0.07;
 }
 
-/* Mode sombre : les traits gris-bleu du motif ressortent davantage sur un
-   fond sombre, l'opacité est donc encore réduite */
-[data-md-color-scheme="slate"] .md-main::before {
-  opacity: 0.04;
+/* Mode sombre : les traits gris-bleu ressortent davantage sur fond sombre,
+   d'où une opacité encore plus faible */
+[data-md-color-scheme="slate"] .md-main {
+  background-image: url("../assets/images/motif-fond-sombre.png");
+}
+
+/* ---------- Réglages téléphone et ordinateur ---------- */
+
+/* Menu du téléphone : le logo en tête du menu latéral est lui aussi posé sur
+   la pastille claire, sinon son marine disparaît sur l'en-tête marine */
+.md-nav__title .md-nav__button.md-logo img {
+  box-sizing: border-box;
+  padding: 0.15rem;
+  border-radius: 0.4rem;
+  background: var(--logo-pastille);
+  box-shadow: 0 0 0 1px var(--logo-liseré);
+}
+
+/* Ordinateur : les 10 onglets ne tiennent pas sur une ligne (il manque
+   environ 320 px, même en 1920 px). Ils passent sur deux lignes au lieu
+   d'être coupés après L7, avec des lignes un peu moins hautes. */
+@media screen and (min-width: 76.25em) {
+  .md-tabs__list {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .md-tabs__item {
+    height: 1.9rem;
+  }
+  .md-tabs__link {
+    margin-top: 0.55rem;
+  }
+}
+
+/* Téléphone : titres un peu plus petits pour éviter les coupures
+   d'un mot par ligne sur un écran étroit */
+@media screen and (max-width: 44.984375em) {
+  .md-content .md-typeset h1 {
+    font-size: 1.6em;
+  }
+  .md-content .md-typeset h2 {
+    font-size: 1.3em;
+  }
 }

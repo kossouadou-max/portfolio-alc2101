@@ -256,7 +256,9 @@ Ce design tient dans le fichier `docs/stylesheets/extra.css`, déclaré par `ext
 
 Algerian est une police installée avec Microsoft Office : elle ne peut pas être intégrée au site. Sur un appareil qui ne l'a pas (téléphone, Mac), le titre s'affiche en Times New Roman, ou en police à empattements par défaut.
 
-**Motif de fond.** La zone de contenu porte un motif discret, répété en mosaïque : `docs/assets/images/motif-fond-web.png`, en tuiles de 512 px. C'est une version allégée en 1024 px (120 Ko) de `motif-fond.png` (2048 px, 3,8 Mo). Le motif est posé sur un calque sous le texte, avec une opacité de 7 % en mode clair et de 4 % en mode sombre. La barre du haut et le pied de page ne sont pas concernés.
+**Motif de fond.** La zone de contenu porte un motif discret, répété en mosaïque en tuiles de 512 px. Il est tiré de `motif-fond.png` (2048 px, 3,8 Mo) en deux versions allégées de 1024 px dont l'opacité est intégrée à l'image : `motif-fond-clair.png` (7 %) et `motif-fond-sombre.png` (4 %). Le motif est posé directement en fond de la zone de contenu, sans calque : un calque superposé empêchait de cliquer sur les leçons dans le menu du téléphone. La barre du haut et le pied de page ne sont pas concernés.
+
+**Téléphone et ordinateur.** Sur téléphone, le logo du menu latéral est posé sur la même pastille que dans la barre, et les titres sont un peu réduits pour rester lisibles sur un écran étroit. Sur ordinateur, les 10 onglets passent sur deux lignes quand ils ne tiennent pas sur une seule, au lieu d'être coupés après L7.
 
 **Animation du changement de thème.** Au clic, la nouvelle couleur descend du haut de l'écran jusqu'en bas, comme un rideau, en 0,6 seconde. Le script `docs/javascripts/theme-curtain.js` s'en charge, déclaré par `extra_javascript` :
 
