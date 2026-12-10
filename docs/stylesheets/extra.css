@@ -1,0 +1,250 @@
+/* ---------- Palette tirée du logo (assets/images/logo.png) ----------
+   Couleurs relevées dans le logo : bleu marine #05285B et orange #FD800F.
+   mkdocs.yml déclare « primary: custom » et « accent: custom » : Material
+   lit alors ces variables. Contrastes WCAG (texte, objectif AA ≥ 4,5:1) :
+     clair  : blanc sur barre marine 14,4 ; titres marine sur blanc 14,4 ;
+              liens orange foncé #B34F00 sur blanc 5,2 (l'orange du logo
+              n'atteint que 2,5 sur blanc, trop peu pour du texte)
+     sombre : titres #8DB4F0 sur fond 7,5 ; liens orange du logo 6,3 ;
+              texte du thème 8,9 */
+:root {
+  --logo-marine: #05285B;
+  --logo-orange: #FD800F;
+
+  /* Pastille derrière le logo : bleu très pâle tiré du marine, en léger
+     dégradé, et fin liseré orange. Le marine du logo y garde un contraste
+     de plus de 12:1. */
+  --logo-pastille: linear-gradient(160deg, #F5F8FD 0%, #E3EBF7 100%);
+  --logo-liseré: var(--logo-orange);
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--logo-marine);
+  --md-primary-fg-color--light: #2C4A78;
+  --md-primary-fg-color--dark: #031C42;
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: #8A3C00;            /* survol des liens : orange plus foncé */
+  --md-accent-fg-color--transparent: rgba(179, 79, 0, 0.1);
+  --md-accent-bg-color: #FFFFFF;
+  --md-typeset-a-color: #B34F00;            /* liens */
+}
+
+/* Mode sombre : fond gris-bleu (teinte du marine), barre marine du logo,
+   teintes éclaircies pour garder un contraste AA sur fond sombre */
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-hue: 218;
+  --md-primary-fg-color: var(--logo-marine);
+  --md-primary-fg-color--light: #2C4A78;
+  --md-primary-fg-color--dark: #031C42;
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+  --md-accent-fg-color: #FF9A40;            /* survol des liens */
+  --md-accent-fg-color--transparent: rgba(253, 128, 15, 0.1);
+  --md-accent-bg-color: #FFFFFF;
+  --md-typeset-a-color: var(--logo-orange); /* liens */
+}
+
+/* Logo de la barre : le marine du logo se confondrait avec la barre marine,
+   on le pose donc sur une pastille claire (dans les deux modes) */
+.md-header__button.md-logo {
+  padding: 0.2rem;
+}
+
+.md-header__button.md-logo img {
+  box-sizing: border-box;
+  height: 1.6rem;
+  width: 1.6rem;
+  padding: 0.12rem;
+  border-radius: 0.3rem;
+  background: var(--logo-pastille);
+  box-shadow: 0 0 0 1px var(--logo-liseré);
+}
+
+/* ---------- Bouton de thème soleil/lune ----------
+   Forme du bouton #theme-toggle du projet ivosphere-stock
+   (assets/css/components.css, .icon-btn) : carré de 40 px aux coins arrondis,
+   icônes Lucide « moon » en mode clair et « sun » en mode sombre, contour
+   et halo au survol. Couleurs adaptées à la barre marine : icône claire,
+   contour et halo orange (couleur d'accent du logo).
+   La bascule elle-même reste celle de Material (boutons radio __palette) :
+   le choix clair/sombre est donc toujours mémorisé d'une page à l'autre. */
+
+:root {
+  --theme-btn-color: #CBD5E1;               /* 9,7:1 sur la barre marine */
+  --theme-btn-color-hover: #FFFFFF;
+  --theme-btn-bg-hover: rgba(255, 255, 255, 0.12);
+  --theme-btn-ring: var(--logo-orange);
+  --theme-btn-halo: rgba(253, 128, 15, 0.35);
+  --theme-btn-transition: 150ms ease;
+
+  /* Icônes Lucide 1.48.0 (licence ISC), utilisées comme masques */
+  --theme-btn-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401'/%3E%3C/svg%3E");
+  --theme-btn-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2'/%3E%3Cpath d='M12 20v2'/%3E%3Cpath d='m4.93 4.93 1.41 1.41'/%3E%3Cpath d='m17.66 17.66 1.41 1.41'/%3E%3Cpath d='M2 12h2'/%3E%3Cpath d='M20 12h2'/%3E%3Cpath d='m6.34 17.66-1.41 1.41'/%3E%3Cpath d='m19.07 4.93-1.41 1.41'/%3E%3C/svg%3E");
+}
+
+.md-header__option[data-md-component="palette"] .md-header__button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  /* 12 px d'écart avec la recherche, comme le gap de .topbar-actions
+     d'ivosphere-stock : le halo de 4 px n'est jamais recouvert */
+  margin: 4px 12px 4px 4px;
+  border-radius: 8px;
+  color: var(--theme-btn-color);
+  opacity: 1;
+  transition: background var(--theme-btn-transition), color var(--theme-btn-transition),
+    box-shadow var(--theme-btn-transition), transform var(--theme-btn-transition);
+}
+
+/* Material n'affiche que l'étiquette du thème actif (attribut hidden) */
+.md-header__option[data-md-component="palette"] .md-header__button:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* On remplace l'icône Material par l'icône Lucide correspondante */
+.md-header__option[data-md-component="palette"] .md-header__button svg {
+  display: none;
+}
+
+.md-header__option[data-md-component="palette"] .md-header__button::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--theme-btn-moon) center / contain no-repeat;
+  mask: var(--theme-btn-moon) center / contain no-repeat;
+}
+
+.md-header__option[data-md-component="palette"] .md-option[data-md-color-scheme="slate"] + .md-header__button::before {
+  -webkit-mask-image: var(--theme-btn-sun);
+  mask-image: var(--theme-btn-sun);
+}
+
+.md-header__option[data-md-component="palette"] .md-header__button:hover {
+  position: relative;
+  z-index: 2; /* le halo passe au-dessus des éléments voisins de l'en-tête */
+  opacity: 1;
+  background: var(--theme-btn-bg-hover);
+  color: var(--theme-btn-color-hover);
+}
+
+.md-header__option[data-md-component="palette"] .md-header__button:active {
+  transform: scale(0.94);
+}
+
+/* Contour et halo seulement avec une souris : sur un écran tactile,
+   ils resteraient allumés après un toucher */
+@media (hover: hover) and (pointer: fine) {
+  .md-header__option[data-md-component="palette"] .md-header__button:hover {
+    box-shadow: 0 0 0 1px var(--theme-btn-ring), 0 0 0 4px var(--theme-btn-halo);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-header__option[data-md-component="palette"] .md-header__button {
+    transition: none;
+  }
+}
+
+/* ---------- Changement de thème en rideau (javascripts/theme-curtain.js) ----------
+   Pendant la View Transition, on coupe le fondu par défaut : seule
+   l'animation clip-path du script fait descendre le nouveau thème. */
+html.theme-curtain::view-transition-old(root),
+html.theme-curtain::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Repli pour les navigateurs sans View Transition : un calque de la
+   nouvelle couleur descend sur la page, puis s'efface */
+.theme-curtain-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- Texte justifié ----------
+   Les paragraphes et les éléments de liste du contenu sont alignés à gauche
+   et à droite, à partir de 720 px de large. Sur téléphone, la colonne est
+   trop étroite : la justification y creuse de grands trous entre les mots,
+   donc le texte reste aligné à gauche. La césure automatique (site en
+   français) réduit les écarts dans les navigateurs qui la gèrent.
+   Titres et tableaux ne sont pas concernés. */
+@media screen and (min-width: 45em) {
+  .md-typeset p,
+  .md-typeset li {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
+
+/* ---------- Polices et couleurs du contenu ----------
+   Titre de page : Algerian, gras, bleu marine du logo, en majuscules.
+   Titres de partie (1., 2., …) : Arial Black, gras, bleu marine du logo.
+   Texte : Times New Roman, noir.
+   Algerian est une police installée avec Microsoft Office : elle ne peut pas
+   être intégrée au site (licence). Sur un appareil qui ne l'a pas, le
+   navigateur prend la police de secours indiquée après elle. */
+:root {
+  --contenu-titre: var(--logo-marine);
+  --contenu-texte: #000000;
+}
+
+/* En mode sombre, un bleu clair et un texte clair restent lisibles */
+[data-md-color-scheme="slate"] {
+  --contenu-titre: #8DB4F0;
+  --contenu-texte: var(--md-typeset-color);
+}
+
+/* ---------- Logo sur la page d'accueil ---------- */
+.md-content .md-typeset p.logo-accueil {
+  text-align: center;
+  margin: 0 0 0.5em;
+}
+
+.md-content .md-typeset p.logo-accueil img {
+  width: 120px;
+  height: auto;
+}
+
+/* Le titre placé juste sous le logo est centré comme lui (accueil seulement) */
+.md-content .md-typeset p.logo-accueil + h1 {
+  text-align: center;
+}
+
+/* En mode sombre, le marine du logo se perd sur le fond : même pastille
+   que dans la barre */
+[data-md-color-scheme="slate"] .md-content .md-typeset p.logo-accueil img {
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--logo-pastille);
+  box-shadow: 0 0 0 2px var(--logo-liseré);
+}
+
+.md-content .md-typeset {
+  font-family: "Times New Roman", Times, serif;
+  color: var(--contenu-texte);
+}
+
+.md-content .md-typeset h1 {
+  font-family: "Algerian", "Times New Roman", Times, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  color: var(--contenu-titre);
+}
+
+.md-content .md-typeset h2 {
+  font-family: "Arial Black", "Arial", sans-serif;
+  font-weight: 900;
+  letter-spacing: normal;
+  color: var(--contenu-titre);
+}

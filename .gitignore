@@ -1,0 +1,10 @@
+# Site généré par mkdocs build
+site/
+
+# Environnement virtuel Python
+.venv/
+
+# Fichiers système et éditeur
+__pycache__/
+.DS_Store
+Thumbs.db

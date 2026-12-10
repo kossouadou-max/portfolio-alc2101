@@ -1,0 +1,57 @@
+site_name: Portfolio ALC2101 · Algorithmique et complexité
+site_author: ASSAMOI Arthur Neville
+site_description: Portfolio évolutif de l'UE ALC2101, Master 1 UVCI 2026-2027
+docs_dir: docs
+
+theme:
+  name: material
+  language: fr
+  logo: assets/images/logo.png
+  favicon: assets/images/logo.png
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+
+nav:
+  - Accueil: index.md
+  - "L1 · Preuve et complexité": lecons/lecon-01.md
+  - "L2 · Algorithmes de tri": lecons/lecon-02.md
+  - "L3 · Structures séquentielles": lecons/lecon-03.md
+  - "L4 · Structures hiérarchiques": lecons/lecon-04.md
+  - "L5 · Tables de hachage": lecons/lecon-05.md
+  - "L6 · Graphes": lecons/lecon-06.md
+  - "L7 · Conception classique": lecons/lecon-07.md
+  - "L8 · Méthodes approchées": lecons/lecon-08.md
+  - Bilan final: bilan-final.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/theme-curtain.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+not_in_nav: |
+  modeles/*

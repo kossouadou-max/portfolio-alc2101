@@ -1,0 +1,59 @@
+# Publication automatique du portfolio sur GitHub Pages.
+# À chaque « git push » sur la branche main, GitHub construit le site avec
+# MkDocs (en mode strict) puis le met en ligne.
+# Réglage nécessaire une seule fois sur GitHub :
+#   Settings > Pages > Build and deployment > Source : GitHub Actions
+name: Publier le portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois ; une publication en cours n'est pas annulée
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Installer Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer MkDocs et le thème Material
+        run: pip install -r requirements.txt
+
+      - name: Construire le site (mode strict)
+        run: mkdocs build --strict
+
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Envoyer le site construit
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Mettre en ligne sur GitHub Pages
+        id: deploiement
+        uses: actions/deploy-pages@v5
