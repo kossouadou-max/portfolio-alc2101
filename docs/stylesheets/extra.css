@@ -267,3 +267,32 @@ html.theme-curtain::view-transition-new(root) {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* ---------- Motif de fond de la zone de contenu ----------
+   Motif répétable à fond transparent (assets/images/motif-fond-web.png,
+   version allégée en 1024 px de motif-fond.png), affiché en mosaïque de
+   tuiles de 512 px sur un calque placé sous le texte. Seule la zone de
+   contenu (.md-main) est concernée : ni la barre du haut, ni le pied de page.
+   Opacité très faible pour que le texte reste parfaitement lisible. */
+.md-main {
+  position: relative;
+  isolation: isolate; /* le calque du motif reste sous le contenu */
+}
+
+.md-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("../assets/images/motif-fond-web.png");
+  background-repeat: repeat;
+  background-size: 512px 512px;
+  opacity: 0.07;
+}
+
+/* Mode sombre : les traits gris-bleu du motif ressortent davantage sur un
+   fond sombre, l'opacité est donc encore réduite */
+[data-md-color-scheme="slate"] .md-main::before {
+  opacity: 0.04;
+}

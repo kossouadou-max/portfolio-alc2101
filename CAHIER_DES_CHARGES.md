@@ -256,6 +256,8 @@ Ce design tient dans le fichier `docs/stylesheets/extra.css`, déclaré par `ext
 
 Algerian est une police installée avec Microsoft Office : elle ne peut pas être intégrée au site. Sur un appareil qui ne l'a pas (téléphone, Mac), le titre s'affiche en Times New Roman, ou en police à empattements par défaut.
 
+**Motif de fond.** La zone de contenu porte un motif discret, répété en mosaïque : `docs/assets/images/motif-fond-web.png`, en tuiles de 512 px. C'est une version allégée en 1024 px (120 Ko) de `motif-fond.png` (2048 px, 3,8 Mo). Le motif est posé sur un calque sous le texte, avec une opacité de 7 % en mode clair et de 4 % en mode sombre. La barre du haut et le pied de page ne sont pas concernés.
+
 **Animation du changement de thème.** Au clic, la nouvelle couleur descend du haut de l'écran jusqu'en bas, comme un rideau, en 0,6 seconde. Le script `docs/javascripts/theme-curtain.js` s'en charge, déclaré par `extra_javascript` :
 
 - il retarde le clic sur la bascule de Material, puis fait le changement de thème dans `document.startViewTransition()` ;
