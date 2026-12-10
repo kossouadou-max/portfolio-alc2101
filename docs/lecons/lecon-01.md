@@ -57,4 +57,4 @@ Cette leçon m’a appris à me demander combien coûte un traitement quand les 
 - **Outil :** assistant conversationnel (Claude).
 - **Pour quoi faire :** explications sur le variant, l’invariant et la notation O.
 - **Ce que j’ai vérifié ou modifié :** j’ai refait les traces de boucle à la main, vérifié les informations de la playlist YouTube et corrigé plusieurs formulations.
-- **Ce qui est entièrement de moi :** mon vécu de la semaine, mes difficultés, les acquis, mon ressenti et le contexte d’IVOSPHERE.
+- **Ce qui est entièrement de moi :** mon vécu de la semaine, mes difficultés, les acquis, mon ressenti, le contexte d’IVOSPHERE et mon Portfolio ALC2101.
