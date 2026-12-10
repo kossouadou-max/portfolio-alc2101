@@ -248,3 +248,22 @@ html.theme-curtain::view-transition-new(root) {
   letter-spacing: normal;
   color: var(--contenu-titre);
 }
+
+/* ---------- Titre « Table des matières » (colonne de droite) ----------
+   En gras, en majuscules et dans l'orange du logo, pour le distinguer des
+   entrées de la liste. Contrastes : #B34F00 sur blanc 5,2:1 ; #FD800F sur
+   le fond sombre 6,3:1. */
+:root {
+  --toc-titre: #B34F00;
+}
+
+[data-md-color-scheme="slate"] {
+  --toc-titre: var(--logo-orange);
+}
+
+.md-nav--secondary > .md-nav__title {
+  color: var(--toc-titre);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
